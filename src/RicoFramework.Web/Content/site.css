@@ -1,0 +1,12 @@
+body {
+    padding-top: 70px;
+}
+
+.body-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.progress {
+    height: 22px;
+}

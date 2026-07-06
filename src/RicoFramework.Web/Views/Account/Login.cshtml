@@ -1,0 +1,32 @@
+@model RicoFramework.Web.Models.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "Entrar";
+}
+
+<h2>Entrar</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+            <div class="checkbox">
+                <label>@Html.CheckBoxFor(m => m.RememberMe) Manter conectado?</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            @Html.ActionLink("Criar uma conta", "Register", "Account", null, new { @class = "btn btn-link" })
+        }
+    </div>
+</div>

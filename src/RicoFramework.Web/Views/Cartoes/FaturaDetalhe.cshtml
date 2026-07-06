@@ -1,0 +1,41 @@
+@model RicoFramework.Web.Models.ViewModels.FaturaDetalheViewModel
+@{
+    ViewBag.Title = "Fatura " + Model.MesReferencia + "/" + Model.AnoReferencia;
+}
+
+<h2>Fatura @Model.MesReferencia/@Model.AnoReferencia &mdash; @Model.CartaoNome</h2>
+<p>Status: <strong>@Model.Status</strong> &mdash; Total: <strong>@Model.ValorTotal.ToString("C")</strong></p>
+
+<table class="table table-striped">
+    <thead><tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Parcela</th><th>Valor</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Itens)
+    {
+        <tr>
+            <td>@item.Descricao</td>
+            <td>@item.Categoria</td>
+            <td>@item.NumeroParcela/@item.TotalParcelas</td>
+            <td>@item.Valor.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (Model.Status == "Aberta")
+{
+    using (Html.BeginForm("FecharFatura", "Cartoes", new { id = Model.Id }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-warning">Fechar fatura</button>
+    }
+}
+@if (Model.Status == "Fechada")
+{
+    using (Html.BeginForm("MarcarFaturaPaga", "Cartoes", new { id = Model.Id }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-success">Marcar como paga</button>
+    }
+}
+
+@Html.ActionLink("Voltar para cartoes", "Index", "Cartoes", null, new { @class = "btn btn-link" })

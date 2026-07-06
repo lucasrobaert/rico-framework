@@ -1,0 +1,18 @@
+@model RicoFramework.Web.Models.ViewModels.CategoriaNoViewModel
+
+<li>
+    <strong>@Model.Nome</strong>
+    <span class="label label-default">@Model.Tipo</span>
+    @Html.ActionLink("Editar", "Edit", "Categorias", new { id = Model.Id }, new { @class = "btn btn-xs btn-default" })
+    @Html.ActionLink("Excluir", "Delete", "Categorias", new { id = Model.Id }, new { @class = "btn btn-xs btn-danger" })
+
+    @if (Model.Filhas.Any())
+    {
+        <ul class="list-unstyled" style="margin-left:25px">
+        @foreach (var filha in Model.Filhas)
+        {
+            @Html.Partial("_CategoriaNo", filha)
+        }
+        </ul>
+    }
+</li>

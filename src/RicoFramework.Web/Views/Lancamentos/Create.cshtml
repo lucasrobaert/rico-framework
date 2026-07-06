@@ -1,0 +1,61 @@
+@model RicoFramework.Web.Models.ViewModels.LancamentoViewModel
+@{
+    ViewBag.Title = "Novo lancamento";
+}
+
+<h2>Novo lancamento</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Descricao)
+        @Html.TextBoxFor(m => m.Descricao, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Descricao, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Valor)
+        @Html.TextBoxFor(m => m.Valor, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Valor, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Data)
+        @Html.TextBoxFor(m => m.Data, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Tipo)
+        @Html.EnumDropDownListFor(m => m.Tipo, new { @class = "form-control", id = "tipoSelect" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ContaBancariaOrigemId)
+        @Html.DropDownListFor(m => m.ContaBancariaOrigemId, Model.Contas, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.ContaBancariaOrigemId, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group" id="contaDestinoGroup">
+        @Html.LabelFor(m => m.ContaBancariaDestinoId)
+        @Html.DropDownListFor(m => m.ContaBancariaDestinoId, Model.Contas, "Selecione", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.ContaBancariaDestinoId, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.CategoriaId)
+        @Html.DropDownListFor(m => m.CategoriaId, Model.Categorias, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CategoriaId, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}
+
+@section scripts {
+    <script>
+        // Exibe o campo "conta de destino" somente quando o tipo selecionado for Transferencia (valor 2).
+        function toggleContaDestino() {
+            var tipo = document.getElementById('tipoSelect').value;
+            document.getElementById('contaDestinoGroup').style.display = (tipo === '2') ? 'block' : 'none';
+        }
+        document.getElementById('tipoSelect').addEventListener('change', toggleContaDestino);
+        toggleContaDestino();
+    </script>
+}

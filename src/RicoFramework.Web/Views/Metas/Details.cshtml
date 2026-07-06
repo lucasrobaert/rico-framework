@@ -1,0 +1,47 @@
+@model RicoFramework.Web.Models.ViewModels.MetaDetalheViewModel
+@{
+    ViewBag.Title = Model.Meta.Nome;
+}
+
+<h2>@Model.Meta.Nome</h2>
+<p>
+    Alvo: <strong>@Model.Meta.ValorAlvo.ToString("C")</strong> &mdash;
+    Atual: <strong>@Model.Meta.ValorAtual.ToString("C")</strong> &mdash;
+    Prazo: <strong>@Model.Meta.Prazo.ToString("dd/MM/yyyy")</strong>
+</p>
+
+<div class="progress">
+    <div class="progress-bar" style="width: @(Math.Min(Model.Meta.PercentualAtingido, 100))%">
+        @Model.Meta.PercentualAtingido.ToString("0.0")%
+    </div>
+</div>
+
+<h3>Novo aporte</h3>
+@using (Html.BeginForm("AdicionarAporte", "Metas", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.NovoAporte.MetaFinanceiraId)
+    <div class="form-inline">
+        @Html.LabelFor(m => m.NovoAporte.Data)
+        @Html.TextBoxFor(m => m.NovoAporte.Data, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.LabelFor(m => m.NovoAporte.Valor)
+        @Html.TextBoxFor(m => m.NovoAporte.Valor, new { @class = "form-control" })
+        <button type="submit" class="btn btn-primary">Adicionar aporte</button>
+    </div>
+}
+
+<h3>Historico de aportes</h3>
+<table class="table table-striped">
+    <thead><tr><th>Data</th><th>Valor</th></tr></thead>
+    <tbody>
+    @foreach (var aporte in Model.Aportes)
+    {
+        <tr>
+            <td>@aporte.Data.ToString("dd/MM/yyyy")</td>
+            <td>@aporte.Valor.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@Html.ActionLink("Voltar", "Index", null, null, new { @class = "btn btn-link" })

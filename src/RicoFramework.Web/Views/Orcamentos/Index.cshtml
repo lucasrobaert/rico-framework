@@ -1,0 +1,27 @@
+@model List<RicoFramework.Web.Models.ViewModels.OrcamentoViewModel>
+@{
+    ViewBag.Title = "Orcamentos";
+}
+
+<h2>Orcamentos &mdash; @ViewBag.Mes/@ViewBag.Ano</h2>
+
+@Html.ActionLink("Novo orcamento", "Create", null, null, new { @class = "btn btn-primary" })
+
+<table class="table table-striped">
+    <thead><tr><th>Categoria</th><th>Planejado</th><th>Realizado</th><th>%</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.CategoriaNome</td>
+            <td>@o.ValorPlanejado.ToString("C")</td>
+            <td>@o.ValorRealizado.ToString("C")</td>
+            <td>@o.PercentualConsumido.ToString("0.0")%</td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = o.Id }, new { @class = "btn btn-sm btn-default" })
+                @Html.ActionLink("Excluir", "Delete", new { id = o.Id }, new { @class = "btn btn-sm btn-danger" })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

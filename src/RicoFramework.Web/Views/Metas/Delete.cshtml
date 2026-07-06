@@ -1,0 +1,16 @@
+@model RicoFramework.Web.Models.ViewModels.MetaViewModel
+@{
+    ViewBag.Title = "Excluir meta";
+}
+
+<h2>Excluir meta</h2>
+
+<p>Confirma a exclusao da meta <strong>@Model.Nome</strong>? Todos os aportes vinculados serao excluidos.</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

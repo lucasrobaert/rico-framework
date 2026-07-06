@@ -1,0 +1,35 @@
+@model RicoFramework.Web.Models.ViewModels.CartaoViewModel
+@{
+    ViewBag.Title = "Novo cartao";
+}
+
+<h2>Novo cartao</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Nome)
+        @Html.TextBoxFor(m => m.Nome, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Nome, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Limite)
+        @Html.TextBoxFor(m => m.Limite, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.DiaFechamento)
+        @Html.TextBoxFor(m => m.DiaFechamento, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DiaFechamento, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.DiaVencimento)
+        @Html.TextBoxFor(m => m.DiaVencimento, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DiaVencimento, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

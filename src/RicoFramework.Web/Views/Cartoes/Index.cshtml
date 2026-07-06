@@ -1,0 +1,28 @@
+@model List<RicoFramework.Web.Models.ViewModels.CartaoViewModel>
+@{
+    ViewBag.Title = "Cartoes";
+}
+
+<h2>Cartoes de credito</h2>
+
+@Html.ActionLink("Novo cartao", "Create", null, null, new { @class = "btn btn-primary" })
+
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>Limite</th><th>Fechamento</th><th>Vencimento</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var cartao in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(cartao.Nome, "Details", new { id = cartao.Id })</td>
+            <td>@cartao.Limite.ToString("C")</td>
+            <td>Dia @cartao.DiaFechamento</td>
+            <td>Dia @cartao.DiaVencimento</td>
+            <td>
+                @Html.ActionLink("Faturas", "Details", new { id = cartao.Id }, new { @class = "btn btn-sm btn-info" })
+                @Html.ActionLink("Editar", "Edit", new { id = cartao.Id }, new { @class = "btn btn-sm btn-default" })
+                @Html.ActionLink("Excluir", "Delete", new { id = cartao.Id }, new { @class = "btn btn-sm btn-danger" })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,27 @@
+@model List<RicoFramework.Web.Models.ViewModels.ContaViewModel>
+@{
+    ViewBag.Title = "Contas";
+}
+
+<h2>Contas</h2>
+
+@Html.ActionLink("Nova conta", "Create", null, null, new { @class = "btn btn-primary" })
+
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>Tipo</th><th>Saldo inicial</th><th>Saldo atual</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var conta in Model)
+    {
+        <tr>
+            <td>@conta.Nome</td>
+            <td>@conta.Tipo</td>
+            <td>@conta.SaldoInicial.ToString("C")</td>
+            <td>@conta.SaldoAtual.ToString("C")</td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = conta.Id }, new { @class = "btn btn-sm btn-default" })
+                @Html.ActionLink("Excluir", "Delete", new { id = conta.Id }, new { @class = "btn btn-sm btn-danger" })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

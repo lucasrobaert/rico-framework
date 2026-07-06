@@ -1,0 +1,16 @@
+@model RicoFramework.Web.Models.ViewModels.ContaViewModel
+@{
+    ViewBag.Title = "Excluir conta";
+}
+
+<h2>Excluir conta</h2>
+
+<p>Confirma a exclusao da conta <strong>@Model.Nome</strong> (@Model.Tipo)?</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

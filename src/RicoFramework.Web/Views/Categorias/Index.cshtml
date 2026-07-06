@@ -1,0 +1,15 @@
+@model List<RicoFramework.Web.Models.ViewModels.CategoriaNoViewModel>
+@{
+    ViewBag.Title = "Categorias";
+}
+
+<h2>Categorias</h2>
+
+@Html.ActionLink("Nova categoria", "Create", null, null, new { @class = "btn btn-primary" })
+
+<ul class="list-unstyled" style="margin-top:15px">
+@foreach (var raiz in Model)
+{
+    @Html.Partial("_CategoriaNo", raiz)
+}
+</ul>

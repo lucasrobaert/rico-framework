@@ -1,0 +1,40 @@
+@model RicoFramework.Web.Models.ViewModels.LancamentosIndexViewModel
+@{
+    ViewBag.Title = "Lancamentos";
+}
+
+<h2>Lancamentos</h2>
+
+@Html.ActionLink("Novo lancamento", "Create", null, null, new { @class = "btn btn-primary" })
+
+@using (Html.BeginForm("Index", "Lancamentos", FormMethod.Get))
+{
+    <div class="form-inline" style="margin: 15px 0">
+        @Html.DropDownList("contaId", Model.Contas, "Todas as contas", new { @class = "form-control" })
+        @Html.DropDownList("categoriaId", Model.Categorias, "Todas as categorias", new { @class = "form-control" })
+        @Html.TextBox("mes", Model.MesFiltro, new { @class = "form-control", style = "width:70px" })
+        @Html.TextBox("ano", Model.AnoFiltro, new { @class = "form-control", style = "width:90px" })
+        <button type="submit" class="btn btn-default">Filtrar</button>
+    </div>
+}
+
+<table class="table table-striped">
+    <thead><tr><th>Data</th><th>Descricao</th><th>Conta</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var l in Model.Lancamentos)
+    {
+        <tr>
+            <td>@l.Data.ToString("dd/MM/yyyy")</td>
+            <td>@l.Descricao</td>
+            <td>@l.Conta</td>
+            <td>@l.Categoria</td>
+            <td>@l.Tipo</td>
+            <td>@l.Valor.ToString("C")</td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = l.Id }, new { @class = "btn btn-sm btn-default" })
+                @Html.ActionLink("Excluir", "Delete", new { id = l.Id }, new { @class = "btn btn-sm btn-danger" })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

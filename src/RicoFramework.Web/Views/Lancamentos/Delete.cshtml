@@ -1,0 +1,16 @@
+@model RicoFramework.Web.Models.ViewModels.LancamentoListaItemViewModel
+@{
+    ViewBag.Title = "Excluir lancamento";
+}
+
+<h2>Excluir lancamento</h2>
+
+<p>Confirma a exclusao de <strong>@Model.Descricao</strong> (@Model.Valor.ToString("C")) em @Model.Data.ToString("dd/MM/yyyy")?</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

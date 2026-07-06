@@ -1,0 +1,28 @@
+@model List<RicoFramework.Web.Models.ViewModels.MetaViewModel>
+@{
+    ViewBag.Title = "Metas financeiras";
+}
+
+<h2>Metas financeiras</h2>
+
+@Html.ActionLink("Nova meta", "Create", null, null, new { @class = "btn btn-primary" })
+
+<table class="table table-striped">
+    <thead><tr><th>Nome</th><th>Alvo</th><th>Atual</th><th>%</th><th>Prazo</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var meta in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(meta.Nome, "Details", new { id = meta.Id })</td>
+            <td>@meta.ValorAlvo.ToString("C")</td>
+            <td>@meta.ValorAtual.ToString("C")</td>
+            <td>@meta.PercentualAtingido.ToString("0.0")%</td>
+            <td>@meta.Prazo.ToString("dd/MM/yyyy")</td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = meta.Id }, new { @class = "btn btn-sm btn-default" })
+                @Html.ActionLink("Excluir", "Delete", new { id = meta.Id }, new { @class = "btn btn-sm btn-danger" })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

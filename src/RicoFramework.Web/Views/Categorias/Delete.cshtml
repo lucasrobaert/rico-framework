@@ -1,0 +1,21 @@
+@model RicoFramework.Web.Models.ViewModels.CategoriaViewModel
+@{
+    ViewBag.Title = "Excluir categoria";
+}
+
+<h2>Excluir categoria</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">@Html.ValidationSummary(true, "", new { @class = "text-danger" })</div>
+}
+
+<p>Confirma a exclusao da categoria <strong>@Model.Nome</strong>?</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

@@ -1,0 +1,88 @@
+@model RicoFramework.Web.Models.ViewModels.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="panel panel-primary">
+            <div class="panel-heading">Saldo consolidado</div>
+            <div class="panel-body"><h3>@Model.SaldoConsolidado.ToString("C")</h3></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-success">
+            <div class="panel-heading">Receitas do mes</div>
+            <div class="panel-body"><h3>@Model.ReceitasMes.ToString("C")</h3></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-danger">
+            <div class="panel-heading">Despesas do mes</div>
+            <div class="panel-body"><h3>@Model.DespesasMes.ToString("C")</h3></div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Contas</h3>
+        <table class="table table-striped">
+            <thead><tr><th>Conta</th><th>Tipo</th><th>Saldo atual</th></tr></thead>
+            <tbody>
+            @foreach (var conta in Model.Contas)
+            {
+                <tr>
+                    <td>@conta.Nome</td>
+                    <td>@conta.Tipo</td>
+                    <td>@conta.SaldoAtual.ToString("C")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h3>Gastos por categoria (mes atual)</h3>
+        <table class="table table-striped">
+            <thead><tr><th>Categoria</th><th>Total</th></tr></thead>
+            <tbody>
+            @foreach (var gasto in Model.GastosPorCategoria)
+            {
+                <tr>
+                    <td>@gasto.Categoria</td>
+                    <td>@gasto.Total.ToString("C")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h3>Orcamentos do mes</h3>
+        <table class="table table-striped">
+            <thead><tr><th>Categoria</th><th>Planejado</th><th>Realizado</th><th>% Consumido</th></tr></thead>
+            <tbody>
+            @foreach (var orcamento in Model.OrcamentosDoMes)
+            {
+                <tr>
+                    <td>@orcamento.Categoria</td>
+                    <td>@orcamento.ValorPlanejado.ToString("C")</td>
+                    <td>@orcamento.ValorRealizado.ToString("C")</td>
+                    <td>
+                        <div class="progress" style="margin-bottom:0">
+                            <div class="progress-bar @(orcamento.PercentualConsumido > 100 ? "progress-bar-danger" : "progress-bar-info")"
+                                 style="width: @(Math.Min(orcamento.PercentualConsumido, 100))%">
+                                @orcamento.PercentualConsumido.ToString("0.0")%
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

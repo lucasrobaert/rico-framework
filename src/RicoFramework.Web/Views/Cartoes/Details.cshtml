@@ -1,0 +1,25 @@
+@model RicoFramework.Web.Models.ViewModels.CartaoDetalheViewModel
+@{
+    ViewBag.Title = "Faturas - " + Model.Cartao.Nome;
+}
+
+<h2>@Model.Cartao.Nome</h2>
+<p>Limite: @Model.Cartao.Limite.ToString("C") &mdash; Fechamento dia @Model.Cartao.DiaFechamento, vencimento dia @Model.Cartao.DiaVencimento</p>
+
+<h3>Faturas</h3>
+<table class="table table-striped">
+    <thead><tr><th>Mes/Ano</th><th>Status</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var fatura in Model.Faturas)
+    {
+        <tr>
+            <td>@fatura.MesReferencia/@fatura.AnoReferencia</td>
+            <td>@fatura.Status</td>
+            <td>@fatura.ValorTotal.ToString("C")</td>
+            <td>@Html.ActionLink("Ver detalhes", "FaturaDetalhe", new { id = fatura.Id }, new { @class = "btn btn-sm btn-info" })</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@Html.ActionLink("Voltar", "Index", null, null, new { @class = "btn btn-link" })

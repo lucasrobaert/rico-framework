@@ -1,0 +1,16 @@
+@model RicoFramework.Web.Models.ViewModels.CartaoViewModel
+@{
+    ViewBag.Title = "Excluir cartao";
+}
+
+<h2>Excluir cartao</h2>
+
+<p>Confirma a exclusao do cartao <strong>@Model.Nome</strong>? Todas as faturas e itens vinculados serao excluidos.</p>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}

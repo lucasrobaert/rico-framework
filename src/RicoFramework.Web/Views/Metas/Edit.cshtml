@@ -1,0 +1,31 @@
+@model RicoFramework.Web.Models.ViewModels.MetaViewModel
+@{
+    ViewBag.Title = "Editar meta";
+}
+
+<h2>Editar meta</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Nome)
+        @Html.TextBoxFor(m => m.Nome, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Nome, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ValorAlvo)
+        @Html.TextBoxFor(m => m.ValorAlvo, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.ValorAlvo, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Prazo)
+        @Html.TextBoxFor(m => m.Prazo, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    @Html.ActionLink("Cancelar", "Index", null, null, new { @class = "btn btn-link" })
+}
